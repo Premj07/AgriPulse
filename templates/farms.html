@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Farms | AgriPulse</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            background: #f2f7f1;
+            color: #24352b;
+        }
+        
+        header {
+            background: #16432e;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #2b7048;
+            padding: 10px 16px;
+            border-radius: 8px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px;
+        }
+        
+        h1,
+        h2 {
+            color: #16432e;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+        
+        .field {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        button {
+            background: #247344;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        
+        button:hover {
+            background: #16432e;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th,
+        td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #e8f2e8;
+            color: #16432e;
+        }
+        
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+        
+        @media(max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 15px;
+            }
+            table {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2 style="color:white;">🌱 AgriPulse - My Farms</h2>
+
+        <a href="/dashboard">← Dashboard</a>
+    </header>
+
+    <div class="container">
+
+        <h1>Farm Management</h1>
+
+        <p>Add your farm details to receive future crop recommendations.</p>
+
+        <!-- ADD FARM FORM -->
+
+        <div class="card">
+
+            <h2>➕ Add New Farm</h2>
+
+            <form method="POST" action="/farms">
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label>Farm Name</label>
+                        <input type="text" name="farm_name" placeholder="Example: My Farm" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Village / Location</label>
+                        <input type="text" name="location" placeholder="Village or city" required>
+                    </div>
+
+                    <div class="field">
+                        <label>District</label>
+                        <input type="text" name="district" placeholder="District name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Farm Area</label>
+                        <input type="number" name="area" step="0.01" min="0.01" placeholder="Farm size" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Area Unit</label>
+                        <select name="area_unit" required>
+                        <option value="acres">Acres</option>
+                        <option value="hectares">Hectares</option>
+                    </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Soil Type</label>
+                        <select name="soil_type">
+                        <option value="">Select soil type</option>
+                        <option>Black Soil</option>
+                        <option>Red Soil</option>
+                        <option>Alluvial Soil</option>
+                        <option>Clay Soil</option>
+                        <option>Sandy Soil</option>
+                        <option>Loamy Soil</option>
+                        <option>Other</option>
+                    </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Soil pH</label>
+                        <input type="number" name="soil_ph" step="0.01" min="0" max="14" placeholder="Example: 6.5">
+                    </div>
+
+                    <div class="field">
+                        <label>Nitrogen (N)</label>
+                        <input type="number" name="nitrogen" step="0.01" placeholder="Soil nitrogen">
+                    </div>
+
+                    <div class="field">
+                        <label>Phosphorus (P)</label>
+                        <input type="number" name="phosphorus" step="0.01" placeholder="Soil phosphorus">
+                    </div>
+
+                    <div class="field">
+                        <label>Potassium (K)</label>
+                        <input type="number" name="potassium" step="0.01" placeholder="Soil potassium">
+                    </div>
+
+                    <div class="field">
+                        <label>Irrigation Availability</label>
+                        <select name="irrigation">
+                        <option value="">Select</option>
+                        <option>Available</option>
+                        <option>Not Available</option>
+                        <option>Rain-fed</option>
+                    </select>
+                    </div>
+
+                </div>
+
+                <button type="submit">💾 Save Farm</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- FARM LIST -->
+
+        <div class="card">
+
+            <h2>🏡 My Registered Farms</h2>
+
+            {% if farms %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Farm Name</th>
+                        <th>Location</th>
+                        <th>District</th>
+                        <th>Area</th>
+                        <th>Soil</th>
+                        <th>pH</th>
+                        <th>Irrigation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for farm in farms %}
+
+                    <tr>
+                        <td>{{ farm.farm_name }}</td>
+                        <td>{{ farm.location }}</td>
+                        <td>{{ farm.district }}</td>
+                        <td>{{ farm.area }} {{ farm.area_unit }}</td>
+                        <td>{{ farm.soil_type or "-" }}</td>
+                        <td>{{ farm.soil_ph or "-" }}</td>
+                        <td>{{ farm.irrigation_available or "-" }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+                <h3>No farms added yet</h3>
+                <p>Add your first farm using the form above.</p>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

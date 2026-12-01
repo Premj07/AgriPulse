@@ -1,0 +1,7 @@
+Dataset,Column,Outlier_Count
+Crop Cycles,area_hectares,1
+Crop Cycles,harvest_quantity_quintals,0
+Crop Cycles,selling_price_per_quintal,1
+Soil Tests,nitrogen,0
+Soil Tests,phosphorus,0
+Soil Tests,potassium,0

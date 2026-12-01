@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Recommendations | AgriPulse</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            background: #f2f7f1;
+            color: #26382d;
+        }
+        
+        header {
+            background: #16432e;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #2b7048;
+            padding: 10px 16px;
+            border-radius: 8px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h1,
+        h2 {
+            color: #16432e;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+        
+        button {
+            background: #247344;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #16432e;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th,
+        td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #e8f2e8;
+        }
+        
+        .score {
+            font-weight: bold;
+            color: #247344;
+        }
+        
+        .crop {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .reasons {
+            line-height: 1.7;
+        }
+        
+        .empty {
+            padding: 25px;
+            background: #f7faf7;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .farm-info {
+            background: #edf6ed;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        @media(max-width: 700px) {
+            .container {
+                padding: 15px;
+            }
+            table {
+                font-size: 13px;
+            }
+            th,
+            td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2 style="color:white;">🌱 AgriPulse - Crop Recommendations</h2>
+        <a href="/dashboard">← Dashboard</a>
+    </header>
+
+    <div class="container">
+
+        <h1>🌾 Crop Recommendation System</h1>
+
+        <p>
+            Select your farm and season to discover crops suitable for your farm conditions.
+        </p>
+
+        <!-- INPUT FORM -->
+
+        <div class="card">
+
+            <h2>Analyze Your Farm</h2>
+
+            <form method="POST" action="/recommendations">
+
+                <label>Select Farm</label>
+
+                <select name="farm_id" required>
+
+                <option value="">-- Choose your farm --</option>
+
+                {% for farm in farms %}
+
+                <option value="{{ farm.farm_id }}"
+                    {% if selected_farm and selected_farm.farm_id == farm.farm_id %}
+                        selected
+                    {% endif %}>
+
+                    {{ farm.farm_name }} -
+                    {{ farm.location }} -
+                    {{ farm.area }} {{ farm.area_unit }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+                <label>Select Season</label>
+
+                <select name="season" required>
+
+                <option value="">-- Choose season --</option>
+
+                <option value="Kharif"
+                    {% if selected_season == "Kharif" %}selected{% endif %}>
+                    Kharif (Monsoon)
+                </option>
+
+                <option value="Rabi"
+                    {% if selected_season == "Rabi" %}selected{% endif %}>
+                    Rabi (Winter)
+                </option>
+
+            </select>
+
+                <button type="submit">🔍 Analyze & Recommend Crops</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- FARM DETAILS -->
+
+        {% if selected_farm %}
+
+        <div class="card">
+
+            <h2>Farm Analysis</h2>
+
+            <div class="farm-info">
+
+                <strong>Farm:</strong> {{ selected_farm.farm_name }}<br>
+
+                <strong>Location:</strong> {{ selected_farm.location }}, {{ selected_farm.district }}<br>
+
+                <strong>Area:</strong> {{ selected_farm.area }} {{ selected_farm.area_unit }}<br>
+
+                <strong>Soil:</strong> {{ selected_farm.soil_type or "Not provided" }}<br>
+
+                <strong>Soil pH:</strong> {{ selected_farm.soil_ph or "Not provided" }}<br>
+
+                <strong>Irrigation:</strong> {{ selected_farm.irrigation_available or "Not provided" }}<br>
+
+                <strong>Season:</strong> {{ selected_season }}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- RECOMMENDATION RESULTS -->
+
+        {% if recommendations %}
+
+        <div class="card">
+
+            <h2>🌱 Recommended Crops</h2>
+
+            <p>
+                Crops are ranked according to our preliminary rule-based suitability score.
+            </p>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Crop</th>
+                        <th>Suitability</th>
+                        <th>Historical Yield</th>
+                        <th>Average Price</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for crop in recommendations %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td class="crop">🌾 {{ crop.crop }}</td>
+
+                        <td class="score">
+                            {{ crop.score }} / 100
+                        </td>
+
+                        <td>
+                            {% if crop.average_yield > 0 %} {{ crop.average_yield }} q/ha {% else %} No data {% endif %}
+                        </td>
+
+                        <td>
+                            {% if crop.average_price > 0 %} ₹{{ crop.average_price }}/quintal {% else %} No data {% endif %}
+                        </td>
+
+                        <td class="reasons">
+
+                            {% for reason in crop.reasons %} • {{ reason }}<br> {% endfor %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% elif selected_farm %}
+
+        <div class="card">
+
+            <div class="empty">
+                No recommendations were generated.
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

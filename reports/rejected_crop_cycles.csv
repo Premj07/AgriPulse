@@ -1,0 +1,4 @@
+cycle_id,farm_id,crop,season,sowing_date,harvest_date,area_hectares,fertilizer_kg,harvest_quantity_quintals,selling_price_per_quintal,price_unit
+C009,F004,Tomato,2025-Kharif,2025-07-05,,2,160,0,0,INR
+C011,F001,Wheat,2025-Rabi,2024-11-10,2025-03-25,2,120,90,2500,INR
+C012,F002,Onion,2025-Rabi,2025-10-15,2026-02-20,-3,180,510,2000,INR

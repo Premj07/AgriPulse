@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Registration | AgriPulse</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            background: #f2f7f1;
+        }
+        
+        .left {
+            width: 50%;
+            background: #16432e;
+            color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .left h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .left p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #d9eadc;
+        }
+        
+        .right {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+        
+        .form-box {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-box h2 {
+            color: #16432e;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+        
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .field {
+            margin-bottom: 18px;
+            flex: 1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            outline: none;
+        }
+        
+        input:focus {
+            border-color: #32834f;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #247344;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #16432e;
+        }
+        
+        .message {
+            background: #fff0f0;
+            color: #b42318;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .login-link a {
+            color: #247344;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        @media(max-width: 800px) {
+            body {
+                flex-direction: column;
+            }
+            .left,
+            .right {
+                width: 100%;
+            }
+            .left {
+                padding: 30px;
+            }
+            .left h1 {
+                font-size: 30px;
+            }
+            .form-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="left">
+        <h1>🌱 AgriPulse</h1>
+
+        <p>
+            Empowering farmers with agricultural data, crop insights, soil information and smarter farming decisions.
+        </p>
+    </div>
+
+    <div class="right">
+        <div class="form-box">
+
+            <h2>Create Farmer Account</h2>
+            <p class="subtitle">Register to access AgriPulse</p>
+
+            {% if error %}
+            <div class="message">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/register">
+
+                <div class="row">
+                    <div class="field">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Contact Number</label>
+                    <input type="tel" name="contact_number" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+                </div>
+
+                <div class="field">
+                    <label>Place / Village</label>
+                    <input type="text" name="place" required>
+                </div>
+
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" name="password" minlength="6" required>
+                </div>
+
+                <div class="field">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirm_password" minlength="6" required>
+                </div>
+
+                <button type="submit">Register Account</button>
+
+            </form>
+
+            <div class="login-link">
+                Already registered?
+                <a href="/login">Login here</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

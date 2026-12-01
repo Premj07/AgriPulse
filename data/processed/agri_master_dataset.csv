@@ -1,0 +1,10 @@
+cycle_id,farm_id,crop,season,sowing_date,harvest_date,area_hectares,fertilizer_kg,harvest_quantity_quintals,selling_price_inr_per_quintal,price_unit,farm_name,district,location,soil_test_date,soil_ph,soil_nitrogen,soil_phosphorus,soil_potassium,observation_date,temperature_c,rainfall_mm,humidity_percent,yield_quintals_per_hectare,estimated_revenue_inr,crop_duration_days,soil_match_status,weather_match_status,farm_match_status
+C001,F001,Sugarcane,2024-Kharif,2024-06-15,2025-02-20,3,450,900,3200,INR,Green Valley Farm,Pune,Baramati,2024-05-20,7.1,280,35,240,2024-06-15,29,12,72,300.0,2880000,250,Available,Available,Available
+C002,F002,Onion,2024-Rabi,2024-10-10,2025-02-15,4,200,600,1800,INR,Sunrise Farm,Nashik,Niphad,2024-09-15,6.8,250,40,220,2024-10-10,27,5,65,150.0,1080000,128,Available,Available,Available
+C003,F003,Wheat,2024-Rabi,2024-11-05,2025-03-20,2,150,80,2400,INR,Shivneri Farm,Ahmednagar,Rahuri,2024-10-01,8.2,190,30,180,2024-11-05,26,0,55,40.0,192000,135,Available,Available,Available
+C004,F004,Tomato,2024-Kharif,2024-07-01,2024-10-15,2,180,250,2200,INR,Krishna Farm,Solapur,Pandharpur,2024-06-10,7.4,220,32,200,2024-07-01,31,18,78,125.0,550000,106,Available,Available,Available
+C005,F005,Soybean,2024-Kharif,2024-06-20,2024-10-10,5,250,100,4500,INR,Golden Harvest Farm,Pune,Indapur,2024-05-25,6.5,300,45,260,2024-06-20,28,10,70,20.0,450000,112,Available,Available,Available
+C006,F001,Wheat,2025-Rabi,2024-11-10,2025-03-25,2,120,90,2500,INR,Green Valley Farm,Pune,Baramati,2024-05-20,7.1,280,35,240,2024-11-10,25,8,68,45.0,225000,135,Available,Available,Available
+C007,F002,Onion,2025-Rabi,2025-10-15,2026-02-20,3,180,510,2000,INR,Sunrise Farm,Nashik,Niphad,2025-09-10,5.9,260,38,230,2025-10-15,26,4,62,170.0,1020000,128,Available,Available,Available
+C008,F003,Sugarcane,2025-Kharif,2025-06-18,2026-02-25,4,400,1000,3300,INR,Shivneri Farm,Ahmednagar,Rahuri,2024-10-01,8.2,190,30,180,2025-06-18,30,15,74,250.0,3300000,252,Available,Available,Available
+C010,F005,Soybean,2025-Kharif,2025-06-22,2025-10-12,4,200,80,4600,INR,Golden Harvest Farm,Pune,Indapur,2024-05-25,6.5,300,45,260,2025-06-22,29,11,71,20.0,368000,112,Available,Available,Available

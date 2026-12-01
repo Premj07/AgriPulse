@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Soil Health | AgriPulse</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        
+        body {
+            background: #f3f7f2;
+            color: #1c3528;
+        }
+        
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            background: #124b35;
+            color: white;
+            padding: 25px 18px;
+        }
+        
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+        
+        .menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+        
+        .menu a:hover,
+        .menu a.active {
+            background: #2b704e;
+        }
+        
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .header h1 {
+            font-size: 30px;
+        }
+        
+        .subtitle {
+            color: #718276;
+            margin-top: 7px;
+        }
+        
+        .status {
+            background: #e0f3e6;
+            color: #227346;
+            padding: 10px 17px;
+            border-radius: 30px;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+        }
+        
+        .card-icon {
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+        
+        .card-label {
+            font-size: 14px;
+            color: #738477;
+        }
+        
+        .card-value {
+            font-size: 25px;
+            font-weight: bold;
+            color: #17653e;
+            margin-top: 9px;
+        }
+        
+        .charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            min-height: 360px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+        }
+        
+        .chart-card h2 {
+            font-size: 19px;
+            margin-bottom: 22px;
+        }
+        
+        .chart-container {
+            height: 270px;
+            position: relative;
+        }
+        
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            overflow-x: auto;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+        }
+        
+        .table-card h2 {
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        
+        thead {
+            background: #e8f2e8;
+        }
+        
+        th,
+        td {
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #edf0ed;
+        }
+        
+        th {
+            color: #24533a;
+            font-size: 14px;
+        }
+        
+        td {
+            font-size: 14px;
+        }
+        
+        .ph-badge {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .acidic {
+            background: #fff0d8;
+            color: #a15e00;
+        }
+        
+        .neutral {
+            background: #e1f5e7;
+            color: #237345;
+        }
+        
+        .alkaline {
+            background: #e5e9ff;
+            color: #4456a6;
+        }
+        
+        .empty {
+            padding: 30px;
+            text-align: center;
+            color: #777;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: #217346;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            margin-top: 22px;
+        }
+        
+        @media(max-width:1200px) {
+            .cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media(max-width:900px) {
+            .sidebar {
+                width: 200px;
+            }
+            .main {
+                margin-left: 200px;
+            }
+            .charts {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media(max-width:650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+            .logo {
+                margin-bottom: 15px;
+            }
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+            .menu a {
+                padding: 9px;
+                font-size: 13px;
+            }
+            .main {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">🌱 AgriPulse</div>
+
+        <nav class="menu">
+            <a href="/dashboard">📊 Dashboard</a>
+            <a href="/crop-analytics">🌾 Crop Analytics</a>
+            <a href="/soil-health" class="active">🧪 Soil Health</a>
+            <a href="/weather">🌦️ Weather Data</a>
+            <a href="/farms">🏡 My Farms</a>
+            <a href="/recommendations">🧠 Crop Recommendations</a>
+        </nav>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>🧪 Soil Health Analytics</h1>
+                <p class="subtitle">
+                    Monitor soil quality and nutrient levels across farms
+                </p>
+            </div>
+
+            <div class="status">● MySQL Connected</div>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-icon">🧪</div>
+                <div class="card-label">Total Soil Tests</div>
+                <div class="card-value" id="totalTests">--</div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⚗️</div>
+                <div class="card-label">Average Soil pH</div>
+                <div class="card-value" id="avgPH">--</div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌿</div>
+                <div class="card-label">Average Nitrogen</div>
+                <div class="card-value" id="avgN">--</div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🧬</div>
+                <div class="card-label">Average Phosphorus</div>
+                <div class="card-value" id="avgP">--</div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🍃</div>
+                <div class="card-label">Average Potassium</div>
+                <div class="card-value" id="avgK">--</div>
+            </div>
+
+        </section>
+
+        <!-- CHARTS -->
+
+        <section class="charts">
+
+            <div class="chart-card">
+                <h2>Soil pH Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="phChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h2>NPK Nutrient Comparison</h2>
+                <div class="chart-container">
+                    <canvas id="npkChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TABLE -->
+
+        <section class="table-card">
+
+            <h2>📋 Soil Test Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test ID</th>
+                        <th>Farm</th>
+                        <th>Test Date</th>
+                        <th>pH</th>
+                        <th>Nitrogen</th>
+                        <th>Phosphorus</th>
+                        <th>Potassium</th>
+                        <th>Soil Category</th>
+                    </tr>
+                </thead>
+
+                <tbody id="soilTable">
+                    <tr>
+                        <td colspan="8" class="empty">Loading soil data...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <a href="/dashboard" class="back-button">← Back to Dashboard</a>
+
+    </main>
+
+    <script>
+        let phChart;
+        let npkChart;
+
+        async function loadSoilHealth() {
+
+            try {
+
+                const response = await fetch("/api/soil-health");
+
+                if (!response.ok) {
+                    throw new Error("API request failed");
+                }
+
+                const data = await response.json();
+
+                const summary = data.summary;
+
+                // SUMMARY CARDS
+
+                // SUMMARY CARDS
+
+                document.getElementById("totalTests").textContent =
+                    summary.total_tests || 0;
+
+                document.getElementById("avgPH").textContent =
+                    summary.average_ph || "--";
+
+                document.getElementById("avgN").textContent =
+                    summary.average_nitrogen || "--";
+
+                document.getElementById("avgP").textContent =
+                    summary.average_phosphorus || "--";
+
+                document.getElementById("avgK").textContent =
+                    summary.average_potassium || "--";
+
+                // PH CHART
+
+                const phLabels = data.ph_distribution.map(
+                    item => item.soil_category
+                );
+
+                const phValues = data.ph_distribution.map(
+                    item => item.total
+                );
+
+                if (phChart) {
+                    phChart.destroy();
+                }
+
+                phChart = new Chart(
+                    document.getElementById("phChart"), {
+                        type: "doughnut",
+
+                        data: {
+                            labels: phLabels,
+
+                            datasets: [{
+                                data: phValues,
+                                backgroundColor: [
+                                    "#e6b65c",
+                                    "#55a56d",
+                                    "#8798d7"
+                                ],
+                                borderWidth: 2,
+                                borderColor: "#ffffff"
+                            }]
+                        },
+
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+
+                            plugins: {
+                                legend: {
+                                    position: "bottom"
+                                }
+                            }
+                        }
+                    }
+                );
+
+                // NPK CHART
+
+                if (npkChart) {
+                    npkChart.destroy();
+                }
+
+                npkChart = new Chart(
+                    document.getElementById("npkChart"), {
+                        type: "bar",
+
+                        data: {
+                            labels: [
+                                "Nitrogen",
+                                "Phosphorus",
+                                "Potassium"
+                            ],
+
+                            datasets: [{
+                                label: "Average Nutrient Level",
+                                data: [
+                                    summary.average_nitrogen || 0,
+                                    summary.average_phosphorus || 0,
+                                    summary.average_potassium || 0
+                                ],
+
+                                backgroundColor: [
+                                    "#3d9961",
+                                    "#83bb64",
+                                    "#c1d879"
+                                ],
+
+                                borderRadius: 8
+                            }]
+                        },
+
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            },
+
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                );
+
+                // TABLE
+
+                const table = document.getElementById("soilTable");
+
+                if (data.records.length === 0) {
+
+                    table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty">
+                        No soil test records found.
+                    </td>
+                </tr>
+            `;
+
+                    return;
+                }
+
+                table.innerHTML = "";
+
+                data.records.forEach(record => {
+
+                    let category = "Neutral";
+                    let categoryClass = "neutral";
+
+                    if (record.ph < 6) {
+                        category = "Acidic";
+                        categoryClass = "acidic";
+                    } else if (record.ph > 7.5) {
+                        category = "Alkaline";
+                        categoryClass = "alkaline";
+                    }
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                <td>${record.soil_test_id ?? "-"}</td>
+                <td>${record.farm_name ?? record.farm_id ?? "-"}</td>
+                <td>${record.test_date ?? "-"}</td>
+                <td><strong>${record.ph ?? "-"}</strong></td>
+                <td>${record.nitrogen ?? "-"}</td>
+                <td>${record.phosphorus ?? "-"}</td>
+                <td>${record.potassium ?? "-"}</td>
+                <td>
+                    <span class="ph-badge ${categoryClass}">
+                        ${category}
+                    </span>
+                </td>
+            `;
+
+                    table.appendChild(row);
+                });
+
+            } catch (error) {
+
+                console.error("Soil Health Error:", error);
+
+                document.getElementById("soilTable").innerHTML = `
+            <tr>
+                <td colspan="8" class="empty">
+                    Unable to load soil analytics.
+                    Please check the Flask API.
+                </td>
+            </tr>
+        `;
+            }
+        }
+
+        loadSoilHealth();
+    </script>
+
+</body>
+
+</html>
